@@ -1,0 +1,14 @@
+{
+    "parentMode": "user",
+    "stylesheetName": "Yaru/gnome-shell.css",
+    "colorScheme": "prefer-light",
+    "themeResourceName": "theme/Yaru/gnome-shell-theme.gresource",
+    "iconsResourceName": "theme/Yaru/gnome-shell-icons.gresource",
+    "debugFlags": ["backtrace-crashes-all"],
+    "enabledExtensions": [
+        "tilingshell@ferrarodomenico.com",
+        "ubuntu-appindicators@ubuntu.com",
+        "ubuntu-dock@ubuntu.com",
+        "vertical-workspaces@G-dH.github.com"
+    ]
+}
