@@ -10,6 +10,8 @@
 # Check Ubuntu version
 lsb_release -a
 sudo dmidecode -s bios-version
+bootctl status
+
 
 # Display hostname and key system info
 hostnamectl
@@ -37,7 +39,7 @@ sudo apt autopurge
 ### Install nala (better apt frontend)
 
 ```bash
-sudo apt install nala curl
+sudo apt install nala git curl
 
 # Edit nala config for binary file sizes:
 # Set to true for MiB, false for MB
@@ -71,7 +73,15 @@ sudo apt purge ubuntu-report apport apport-core-dump-handler apport-gtk
 sudo apt purge brltty orca gnome-accessibility-themes fonts-noto-cjk
 
 # Optional language/input/speech packages. Blob errors, safe to ignore (~294 MB)
-sudo apt purge speech-dispatcher* libpinyin* ibus* pocketsphinx* espeak* liblouis* hplip*
+sudo apt purge speech-dispatcher* libpinyin* ibus* espeak* liblouis* hplip*
+# individual commands in case of errors
+sudo apt purge speech-dispatcher*
+sudo apt purge libpinyin*
+sudo apt purge ibus*
+sudo apt purge pocketsphinx*
+sudo apt purge espeak*
+sudo apt purge liblouis*
+sudo apt purge hplip*
 
 # Cleanup unused dependencies (~37 MB)
 sudo apt autoremove --purge
@@ -80,13 +90,7 @@ sudo apt autoremove --purge
 ## 🖨️ Remove Printing Support (~18–24 MB freed)
 
 ```bash
-sudo apt purge 'cups*' 'foomatic*' \
-  printer-driver-brlaser* \
-  printer-driver-foo2zjs-common* \
-  printer-driver-ptouch* \
-  printer-driver-c2esp* \
-  printer-driver-min12xxw* \
-  printer-driver-sag-gdi*
+sudo apt purge 'cups*' 'foomatic*' printer-driver-brlaser*  printer-driver-foo2zjs-common* printer-driver-ptouch* printer-driver-c2esp* printer-driver-min12xxw* printer-driver-sag-gdi*
 
 sudo apt autoremove --purge
 ```
@@ -97,13 +101,8 @@ First, identify what's installed:
 
 ```bash
 dpkg --list | grep -Ei 'linux-image|linux-headers|linux-tools|linux-modules|linux-hwe'
-```
 
-Then purge specific old versions (replace with actual package names):
-
-```bash
-sudo apt purge package1 package2 package3
-sudo apt autopurge
+sudo apt purge linux-*-(old version)*
 sudo update-grub
 ```
 
@@ -150,6 +149,9 @@ sudo bash -c "$(curl -s https://ohmyposh.dev/install.sh)" -- -d /usr/bin
 # Move themes to home directory
 sudo mv /root/.cache/oh-my-posh/themes/ ~/.oh-my-posh && sudo chown -R "$USER:$USER" ~/.oh-my-posh
 
+# ls > themes.txt
+awk 'NF {print "#eval \"$(oh-my-posh init bash --config ~/.oh-my-posh/" $0 ")\""}' themes.txt > output.txt
+
 # Use the enclosed `.bashrc` — uncomment your preferred theme at the bottom, then refresh:
 exec bash
 ```
@@ -157,6 +159,13 @@ exec bash
 ## 💾 Export / Load GNOME Settings
 
 ```bash
+# To turn on Num Lock at startup in Ubuntu
+gsettings set org.gnome.desktop.peripherals.keyboard numlock-state true
+
+# To turn on centigrade in gnome calendar
+gsettings set org.gnome.GWeather4 temperature-unit 'centigrade'
+gsettings get org.gnome.GWeather4 temperature-unit
+
 # Reset GNOME folders
 gsettings reset org.gnome.desktop.app-folders folder-children
 
@@ -192,7 +201,7 @@ sudo nala install yt-dlp parabolic calibre ungoogled-chromium chromium
 
 ```bash
 # Essential Tools
-sudo nala install git gnome-calendar gnome-shell-extension-manager gnome-tweaks nautilus-admin gedit gedit-plugins adb fastboot foliate
+sudo nala install gnome-calendar gnome-shell-extension-manager gnome-tweaks nautilus-admin gedit gedit-plugins adb fastboot foliate
 
 # Multimedia Plugins
 sudo nala install gstreamer1.0-libav gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly libheif-plugin-libde265 gst-audio-thumbnailer  gst-video-thumbnailer
@@ -222,7 +231,22 @@ sudo nala install vlc
 sudo add-apt-repository ppa:qbittorrent-team/qbittorrent-stable
 sudo nala install qbittorrent
 ```
+# 💎💎💎 Development tools
 
+https://ubuntu.com/developers/docs/
+
+```bash
+# mise
+sudo add-apt-repository -y ppa:jdxcode/mise
+sudo nala update
+sudo nala install -y mise
+
+# Python
+sudo nala install python3 python3-pip python3-venv python3-dev python-is-python3
+
+# sqlite
+sudo nala install pkg-config sqlite3
+```
 ## 🪛 Useful
 
 [ubuntu-debullshit.sh](https://github.com/polkaulfield/ubuntu-debullshit)

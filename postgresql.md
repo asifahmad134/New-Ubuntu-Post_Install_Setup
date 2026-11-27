@@ -1,5 +1,11 @@
 # PostgreSQL User Setup Guide
 
+# Install on Ubuntu 
+
+```bash
+sudo nala install postgresql postgresql-contrib libpq-dev libpq-oauth 
+```
+
 ## Prerequisites
 
 Before running any commands, confirm your cluster is running and owned by the `postgres` system user:
