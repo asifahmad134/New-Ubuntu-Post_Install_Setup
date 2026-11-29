@@ -252,6 +252,9 @@ sudo nala install -y mise
 # Python
 sudo nala install python3 python3-pip python3-venv python3-dev python-is-python3
 
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv pip install Django
+
 # sqlite
 sudo nala install pkg-config sqlite3
 ```

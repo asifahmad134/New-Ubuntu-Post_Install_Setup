@@ -116,8 +116,6 @@ if ! shopt -oq posix; then
   fi
 fi
 
-eval "$(mise activate bash)"
-
 #------- Customized themes
 #eval "$(oh-my-posh init bash --config ~/.omp/atomic.omp.json)"
 #eval "$(oh-my-posh init bash --config ~/.omp/atomicBit.omp.json)"
@@ -237,7 +235,7 @@ eval "$(mise activate bash)"
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/space.omp.json)"
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/spaceship.omp.json)"
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/star.omp.json)"
-#eval "$(oh-my-posh init bash --config ~/.oh-my-posh/stelbent-compact.minimal.omp.json)"
+eval "$(oh-my-posh init bash --config ~/.oh-my-posh/stelbent-compact.minimal.omp.json)"
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/stelbent.minimal.omp.json)"
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/takuya.omp.json)"
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/the-unnamed.omp.json)"
@@ -253,4 +251,7 @@ eval "$(mise activate bash)"
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/wopian.omp.json)"
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/xtoys.omp.json)"
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/ys.omp.json)"
-eval "$(oh-my-posh init bash --config ~/.oh-my-posh/zash.omp.json)"
+#eval "$(oh-my-posh init bash --config ~/.oh-my-posh/zash.omp.json)"
+
+eval "$(mise activate bash)"
+
