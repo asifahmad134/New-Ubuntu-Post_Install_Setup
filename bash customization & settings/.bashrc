@@ -116,8 +116,7 @@ if ! shopt -oq posix; then
   fi
 fi
 
-
-#eval "$(mise activate bash)"
+eval "$(mise activate bash)"
 
 #------- Customized themes
 #eval "$(oh-my-posh init bash --config ~/.omp/atomic.omp.json)"
@@ -254,4 +253,4 @@ fi
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/wopian.omp.json)"
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/xtoys.omp.json)"
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/ys.omp.json)"
-#eval "$(oh-my-posh init bash --config ~/.oh-my-posh/zash.omp.json)"
+eval "$(oh-my-posh init bash --config ~/.oh-my-posh/zash.omp.json)"

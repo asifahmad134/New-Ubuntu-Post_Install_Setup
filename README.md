@@ -29,11 +29,19 @@ sudo apt update
 sudo apt upgrade
 # combined
 sudo apt update -y && sudo apt upgrade -y
+
 # Useful apt helpers
 sudo apt search <keyword>
 sudo apt --fix-broken install
 sudo apt autoremove --purge
 sudo apt autopurge
+
+# To see all the files the package installed onto your system, do this:
+dpkg-query -L <package_name>
+
+# To see the files a .deb file will install
+dpkg-deb -c <package_name.deb>
+
 ```
 
 ### Install nala (better apt frontend)
