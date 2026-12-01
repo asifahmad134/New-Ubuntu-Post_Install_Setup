@@ -18,7 +18,7 @@ uv pip install Django
 # create env in home folder to be used by all projects
 python -m venv .env
 # add this in .bashrc
-source .env/bin/activate
+source ~/.env/bin/activate
 
 # check django version
 python -m django --version

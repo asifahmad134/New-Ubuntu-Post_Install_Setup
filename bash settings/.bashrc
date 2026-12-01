@@ -254,4 +254,5 @@ eval "$(oh-my-posh init bash --config ~/.oh-my-posh/stelbent-compact.minimal.omp
 #eval "$(oh-my-posh init bash --config ~/.oh-my-posh/zash.omp.json)"
 
 eval "$(mise activate bash)"
+source ~/.env/bin/activate
 
